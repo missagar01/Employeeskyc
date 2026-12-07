@@ -30,6 +30,7 @@ function doPost(e) {
       "Phone",
       "Date of Birth",
       "Gender",
+      "Marital Status",
       // Permanent Address
       "Perm Street", "Perm Village", "Perm Post Office", "Perm City", "Perm Block", "Perm District", "Perm State",
       // Current Address
@@ -124,6 +125,7 @@ function doPost(e) {
       "Phone": data.phone || "",
       "Date of Birth": data.dob || "",
       "Gender": data.gender || "",
+      "Marital Status": data.maritalStatus || "",
       // Permanent Address
       "Perm Street": data.permStreet || "",
       "Perm Village": data.permVillage || "",

@@ -59,6 +59,7 @@ function App() {
     phone: '',
     dob: '',
     gender: '',
+    maritalStatus: '',
     // Permanent Address
     permStreet: '',
     permVillage: '',
@@ -241,6 +242,7 @@ function App() {
         tempErrors.dob = t('Enter date in DD/MM/YYYY format');
       }
       if (!formData.gender) tempErrors.gender = 'Gender is required';
+      if (!formData.maritalStatus) tempErrors.maritalStatus = 'Marital Status is required';
       if (!formData.department.trim()) tempErrors.department = 'Department is required';
       if (!formData.designation.trim()) tempErrors.designation = 'Designation is required';
     }
@@ -389,6 +391,7 @@ function App() {
       phone: '',
       dob: '',
       gender: '',
+      maritalStatus: '',
       permStreet: '',
       permVillage: '',
       permPostOffice: '',
@@ -612,6 +615,24 @@ function App() {
                     <option value="Other">{t('Other')}</option>
                   </select>
                   {errors.gender && <span className="error-message">{errors.gender}</span>}
+                </div>
+
+                <div className="input-group">
+                  <label htmlFor="maritalStatus">{t('Marital Status ')}<span>*</span></label>
+                  <select
+                    id="maritalStatus"
+                    name="maritalStatus"
+                    className={`input-field ${errors.maritalStatus ? 'input-error' : ''}`}
+                    value={formData.maritalStatus}
+                    onChange={handleInputChange}
+                  >
+                    <option value="">{t('Select Marital Status')}</option>
+                    <option value="Single">{t('Single')}</option>
+                    <option value="Married">{t('Married')}</option>
+                    <option value="Divorced">{t('Divorced')}</option>
+                    <option value="Widowed">{t('Widowed')}</option>
+                  </select>
+                  {errors.maritalStatus && <span className="error-message">{errors.maritalStatus}</span>}
                 </div>
 
               </div>
@@ -1195,6 +1216,10 @@ function App() {
                     <div className="review-item">
                       <span className="review-label">{t('Gender')}</span>
                       <span className="review-value">{formData.gender}</span>
+                    </div>
+                    <div className="review-item">
+                      <span className="review-label">{t('Marital Status')}</span>
+                      <span className="review-value">{formData.maritalStatus}</span>
                     </div>
                   </div>
                 </div>
